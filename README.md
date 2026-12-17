@@ -23,14 +23,14 @@
 [![Figshare](https://img.shields.io/badge/Figshare-Published-blue)](https://doi.org/10.6084/m9.figshare.34955746)
 [![OSF](https://img.shields.io/badge/OSF-10.17605%2FOSF.IO%2FKZU7P-blue)](https://doi.org/10.17605/OSF.IO/KZU7P)
 [![Record ID](https://img.shields.io/badge/Record%20ID-AETHERRUNTIME--02-informational)](https://doi.org/10.5281/zenodo.24078477)
-[![Website](https://img.shields.io/badge/Website-aether--runtime.netlify.app-00C7B7?logo=netlify&logoColor=white)](https://aether-runtime.netlify.app)
-[![Aether Family](https://img.shields.io/badge/Aether%20Family-6%20dimensions-purple)](https://aether-runtime.netlify.app)
+[![Website](https://img.shields.io/badge/Website-gitdeeper15.github.io%2FaetherRuntime-00C7B7)](https://gitdeeper15.github.io/aetherRuntime/)
+[![Aether Family](https://img.shields.io/badge/Aether%20Family-6%20dimensions-purple)](https://gitdeeper15.github.io/aetherRuntime/)
 
 <br>
 
 **[📄 Paper (Zenodo)](https://doi.org/10.5281/zenodo.24078477)** ·
 **[📑 Preprint (Figshare)](https://doi.org/10.6084/m9.figshare.34955746)** ·
-**[🌐 Website](https://aether-runtime.netlify.app)** ·
+**[🌐 Website (primary)](https://gitdeeper15.github.io/aetherRuntime/)** · **[🌐 Website (backup)](https://aether-runtime.netlify.app/)** ·
 **[📦 Releases](https://github.com/gitdeeper15/aetherruntime/releases)** ·
 **[🐝 PyPI](https://pypi.org/project/aetherruntime-arch/)** ·
 **[⚙️ Installation](#️-installation)** ·
@@ -493,7 +493,8 @@ Telemetry and halt records are replicated over AetherMesh, so its limitations ca
 | **Zenodo** | [10.5281/zenodo.24078477](https://doi.org/10.5281/zenodo.24078477) | Citable DOI, paper archive | ✅ Published |
 | **Figshare** | [10.6084/m9.figshare.34955746](https://doi.org/10.6084/m9.figshare.34955746) | Preprint archive | ✅ Published |
 | **OSF** | [10.17605/OSF.IO/KZU7P](https://doi.org/10.17605/OSF.IO/KZU7P) · [project](https://osf.io/ft7ez) | Registration | ✅ Published |
-| **Website** | [aether-runtime.netlify.app](https://aether-runtime.netlify.app) | Live documentation | ✅ Active |
+| **Website (primary)** | [gitdeeper15.github.io/aetherRuntime](https://gitdeeper15.github.io/aetherRuntime/) | GitHub Pages (primary) | ✅ Active |
+| **Website (backup)** | [aether-runtime.netlify.app](https://aether-runtime.netlify.app/) | Netlify (backup) | ✅ Active |
 | **ORCID** | [0009-0003-8903-0029](https://orcid.org/0009-0003-8903-0029) | Author identity | ✅ Active |
 
 ---
@@ -655,7 +656,8 @@ AetherRuntime/
 | 🐝 **PyPI** | [pypi.org/project/aetherruntime-arch](https://pypi.org/project/aetherruntime-arch/) |
 | 📄 **Figshare** | [10.6084/m9.figshare.34955746](https://doi.org/10.6084/m9.figshare.34955746) |
 | 📋 **OSF** | [10.17605/OSF.IO/KZU7P](https://doi.org/10.17605/OSF.IO/KZU7P) |
-| 🌐 **Official Site** | [aether-runtime.netlify.app](https://aether-runtime.netlify.app) |
+| 🌐 **Official Site (primary)** | [gitdeeper15.github.io/aetherRuntime](https://gitdeeper15.github.io/aetherRuntime/) |
+| 🌐 **Official Site (backup)** | [aether-runtime.netlify.app](https://aether-runtime.netlify.app/) |
 
 ---
 
@@ -698,7 +700,7 @@ copies or substantial portions of the Software.
 [Zenodo](https://doi.org/10.5281/zenodo.24078477) ·
 [Figshare](https://doi.org/10.6084/m9.figshare.34955746) ·
 [OSF](https://doi.org/10.17605/OSF.IO/KZU7P) ·
-[Website](https://aether-runtime.netlify.app) ·
+[Website (primary)](https://gitdeeper15.github.io/aetherRuntime/) · [Website (backup)](https://aether-runtime.netlify.app/) ·
 [PyPI](https://pypi.org/project/aetherruntime-arch/) *(published)*
 
 </div>
