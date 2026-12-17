@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AetherRuntime v2.0.0 — Reference Implementation of the Runtime Assurance Architecture</title>
+    <style>
+        :root {
+            --paper: #f5f5f5;
+            --paper-alt: #ededed;
+            --ink: #1a1a1a;
+            --ink-soft: #6a6a6a;
+            --line: #e0e0e0;
+            --accent: #4a4a4a;
+            --accent-light: #6a6a6a;
+            --accent-soft: #f0f0f0;
+            --code-bg: #f0f0f0;
+            --serif: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+            --mono: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+            --maxw: 820px;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: var(--paper);
+            color: var(--ink);
+            font-family: var(--serif);
+            font-size: 18px;
+            line-height: 1.75;
+            -webkit-font-smoothing: antialiased;
+        }
+        .navbar {
+            border-bottom: 1px solid var(--line);
+            background: var(--paper);
+        }
+        .nav-container {
+            max-width: var(--maxw);
+            margin: 0 auto;
+            padding: 1.25rem 1.5rem;
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+        }
+        .logo {
+            font-family: var(--serif);
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--ink);
+            text-decoration: none;
+        }
+        .logo span { color: var(--accent); }
+        .nav-links {
+            display: flex;
+            gap: 1.75rem;
+            list-style: none;
+        }
+        .nav-links a {
+            font-family: var(--mono);
+            font-size: 0.8rem;
+            color: var(--ink-soft);
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+        .nav-links a:hover { color: var(--ink); }
+        .nav-links a.active {
+            color: var(--ink);
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 2px;
+        }
+        main {
+            max-width: var(--maxw);
+            margin: 0 auto;
+            padding: 3rem 1.5rem 4rem;
+        }
+        .hero {
+            padding-bottom: 2.5rem;
+            border-bottom: 1px solid var(--line);
+            margin-bottom: 2.5rem;
+        }
+        .hero .badge {
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--ink-soft);
+            margin-bottom: 1.25rem;
+            display: block;
+        }
+        .hero h1 {
+            font-family: var(--serif);
+            font-size: 2.6rem;
+            font-weight: 700;
+            line-height: 1.15;
+            margin-bottom: 0.75rem;
+            color: var(--accent);
+        }
+        .hero .subtitle {
+            font-style: italic;
+            font-size: 1.2rem;
+            color: var(--ink-soft);
+            margin-bottom: 1rem;
+        }
+        .hero p { color: var(--ink-soft); font-size: 1rem; }
+        section { margin-bottom: 2.5rem; }
+        section h3 {
+            font-family: var(--mono);
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--accent);
+            margin-bottom: 1rem;
+            padding-bottom: 0.4rem;
+            border-bottom: 1px solid var(--line);
+        }
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin-bottom: 2.5rem;
+            padding: 1.25rem 0;
+            border-top: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+        }
+        .stat .num {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent);
+            line-height: 1;
+        }
+        .stat .label {
+            font-family: var(--mono);
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--ink-soft);
+            margin-top: 0.3rem;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+        th, td {
+            padding: 0.55rem 0.4rem;
+            text-align: left;
+            border-bottom: 1px solid var(--line);
+            vertical-align: top;
+        }
+        th {
+            font-family: var(--mono);
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--accent);
+        }
+        pre {
+            background: var(--code-bg);
+            padding: 1rem 1.15rem;
+            overflow-x: auto;
+            margin: 1rem 0;
+            font-family: var(--mono);
+            font-size: 0.85rem;
+            line-height: 1.65;
+            border-left: 3px solid var(--accent);
+        }
+        code { font-family: var(--mono); }
+        p code, li code, td code {
+            background: var(--code-bg);
+            padding: 0.08rem 0.35rem;
+            font-size: 0.88em;
+        }
+        a {
+            color: var(--accent);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+        a:hover { color: var(--accent-light); }
+        .note {
+            border-left: 3px solid var(--accent);
+            padding: 0.75rem 1rem;
+            background: var(--accent-soft);
+            font-size: 0.95rem;
+            color: var(--ink-soft);
+            margin: 1.25rem 0;
+        }
+        .footer {
+            border-top: 1px solid var(--line);
+            background: #1a1a1a;
+            color: #e8e8e8;
+            padding: 2.5rem 1.5rem 1rem;
+            margin-top: 3rem;
+        }
+        .footer-container {
+            max-width: var(--maxw);
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        .footer-brand h3 {
+            font-family: var(--serif);
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 0.5rem;
+        }
+        .footer-brand p {
+            font-size: 0.9rem;
+            color: #c0c0c0;
+            line-height: 1.6;
+        }
+        .footer-section h3 {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: #c0c0c0;
+            margin-bottom: 0.75rem;
+        }
+        .footer-section ul { list-style: none; padding: 0; margin: 0; }
+        .footer-section li { margin: 0.3rem 0; }
+        .footer-section a {
+            font-size: 0.9rem;
+            color: #e8e8e8;
+            text-decoration: none;
+        }
+        .footer-section a:hover { color: #ffffff; text-decoration: underline; }
+        .footer-bottom {
+            max-width: var(--maxw);
+            margin: 0 auto;
+            padding-top: 1rem;
+            border-top: 1px solid #4a4a4a;
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            color: #8a8a8a;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+        .footer-bottom a { color: #c0c0c0; text-decoration: none; }
+        .footer-bottom a:hover { color: #ffffff; }
+        @media (max-width: 680px) {
+            body { font-size: 16px; }
+            .nav-links { display: none; }
+            .stats { grid-template-columns: repeat(2, 1fr); }
+            .hero h1 { font-size: 2rem; }
+            .footer-container { grid-template-columns: 1fr; gap: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">Aether<span>Runtime</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="reports.html">Reports</a></li>
+                <li><a href="documentation.html">Documentation</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <div class="hero">
+            <span class="badge">Reference · v2.0.0 · Reference Implementation</span>
+            <h1>AetherRuntime</h1>
+            <p class="subtitle">A Falsification-First Investigation of Runtime Assurance in the Aether Family</p>
+            <p>A structured investigation of whether a runtime-assurance gap genuinely exists in the Aether family, or whether it is already covered by AetherFlow (post-merge verification), AetherProof (specifications), or AetherGovern (authority). <strong>v2.0.0 adds a reference implementation (16 modules, 60 tests, 3 experiments) alongside the v0.1.0 hypothesis.</strong></p>
+        </div>
+
+        <div class="stats">
+            <div class="stat">
+                <div class="num">16</div>
+                <div class="label">Python Modules</div>
+            </div>
+            <div class="stat">
+                <div class="num">60</div>
+                <div class="label">Tests Passing</div>
+            </div>
+            <div class="stat">
+                <div class="num">3</div>
+                <div class="label">Experiments</div>
+            </div>
+            <div class="stat">
+                <div class="num">5</div>
+                <div class="label">Failure Conditions</div>
+            </div>
+        </div>
+
+        <section>
+            <h3>Installation</h3>
+            <pre><code># From PyPI (published)
+pip install aetherruntime-arch
+
+# From source (development)
+git clone https://github.com/gitdeeper15/aetherruntime.git
+cd aetherruntime
+pip install -e ".[dev]"
+
+# Run tests
+pytest
+
+# Run experiments
+python experiments/detection_accuracy/run.py
+python experiments/halt_window/run.py
+python experiments/recovery_correctness/run.py
+
+# CLI
+aetherruntime info
+aetherruntime verify</code></pre>
+            <div class="note"><strong>Note:</strong> The PyPI package (<code>2.0.0</code>) is the reference implementation. It is not a production system. The v0.1.0 paper remains the authoritative hypothesis record.</div>
+        </section>
+
+        <section>
+            <h3>Project</h3>
+            <table>
+                <tr><th>Field</th><th>Value</th></tr>
+                <tr><td>Full title</td><td>AetherRuntime: A Falsification-First Investigation of Runtime Assurance in the Aether Family</td></tr>
+                <tr><td>Subtitle</td><td>A Falsification-First Investigation of Monitoring, Detection, Containment, and Recovery in Multi-Agent Software Ecosystems</td></tr>
+                <tr><td>Version</td><td>2.0.0 (Reference Implementation) + 0.1.0 (Formal Architecture)</td></tr>
+                <tr><td>Stage</td><td>Reference Implementation with Reproducible Experiments</td></tr>
+                <tr><td>License</td><td>MIT (code) · CC-BY-4.0 (docs, manuscript)</td></tr>
+                <tr><td>Domain</td><td>Distributed Systems / Software Engineering / Institutional Analysis</td></tr>
+                <tr><td>DOI (Zenodo)</td><td>10.5281/zenodo.24078477</td></tr>
+                <tr><td>DOI (Figshare)</td><td>10.6084/m9.figshare.34955746</td></tr>
+                <tr><td>OSF</td><td>10.17605/OSF.IO/KZU7P</td></tr>
+                <tr><td>PyPI</td><td>aetherruntime-arch 2.0.0 (published)</td></tr>
+                <tr><td>Record ID</td><td>AETHERRUNTIME-02</td></tr>
+            </table>
+        </section>
+
+        <section>
+            <h3>Central Question</h3>
+            <p><em>Is there a body of monitoring, detection, containment, halt, and recovery requirements for multi-agent software ecosystems that (i) is not already specified by the five existing dimensions, (ii) is not reducible to verification or to governance, (iii) can be specified without reintroducing a central authority, and (iv) yields an observable benefit over existing mechanisms?</em></p>
+        </section>
+
+        <section>
+            <h3>The Six Functional Dimensions</h3>
+            <table>
+                <tr><th>#</th><th>Dimension</th><th>Focus</th><th>Question</th></tr>
+                <tr><td>1</td><td><strong>AetherGit</strong></td><td>Storage and versioning</td><td>How are changes stored and versioned?</td></tr>
+                <tr><td>2</td><td><strong>AetherFlow</strong></td><td>Integration and operational verification</td><td>How are changes integrated and verified?</td></tr>
+                <tr><td>3</td><td><strong>AetherProof</strong></td><td>Specification and structured evidence</td><td>How is correctness proven?</td></tr>
+                <tr><td>4</td><td><strong>AetherMesh</strong></td><td>Distribution and eventual consistency</td><td>How is state synchronized without a central coordinator?</td></tr>
+                <tr><td>5</td><td><strong>AetherGovern</strong></td><td>Authority and policy</td><td>Who is authorized to do what, under which policy?</td></tr>
+                <tr><td>6</td><td><strong>AetherRuntime</strong> (hypothesis)</td><td>Monitoring and runtime assurance</td><td>Are agents behaving acceptably while running?</td></tr>
+            </table>
+
+            <p align="center">
+                <img src="assets/Fig1_Six_Dimensions.png"
+                     alt="Figure 1 — The Six Functional Dimensions of the Aether Family"
+                     width="100%">
+            </p>
+            <p align="center">
+                <em>Figure 1 — The Six Functional Dimensions of the Aether Family. The sixth dimension (AetherRuntime) is a hypothesis under investigation, not a confirmed dimension.</em>
+            </p>
+        </section>
+
+        <section>
+            <h3>Failure Conditions F1–F5</h3>
+            <table>
+                <tr><th>ID</th><th>Claim under test</th><th>Status</th></tr>
+                <tr><td>F1</td><td>Non-redundancy</td><td>Not falsified (R3, R4, R5)</td></tr>
+                <tr><td>F2</td><td>Orthogonality to verification</td><td>Not falsified (narrowly)</td></tr>
+                <tr><td>F3</td><td>Boundary with governance</td><td>Not falsified (decentralized setting)</td></tr>
+                <tr><td>F4</td><td>Decentralizability</td><td>Not falsified (with residuals)</td></tr>
+                <tr><td>F5</td><td>Observable benefit</td><td>Untested</td></tr>
+            </table>
+            <div class="note">"Not falsified" is a weaker status than "confirmed". F5 (observable benefit) is untested. The paper does not promote "not falsified" to "confirmed".</div>
+        </section>
+
+        <section>
+            <h3>Propositions</h3>
+            <table>
+                <tr><th>#</th><th>Proposition</th><th>Status</th></tr>
+                <tr><td>P1</td><td>Determinism of Local Anomaly Detection</td><td>Proof sketch · implemented in code</td></tr>
+                <tr><td>P2</td><td>Irreducible Halt Window</td><td>Proof sketch · implemented in code</td></tr>
+            </table>
+            <div class="note">Both propositions are stated with proof sketches; neither is machine-checked. They bear on F4 (decentralizability). Both are implemented in the reference implementation (v2.0.0) and covered by the test suite.</div>
+        </section>
+
+        <section>
+            <h3>The Five Runtime Layers</h3>
+            <table>
+                <tr><th>Layer</th><th>Question</th><th>Status</th></tr>
+                <tr><td>1 — Monitoring</td><td>What is the agent doing?</td><td>Implemented</td></tr>
+                <tr><td>2 — Detection</td><td>Is this behaviour anomalous?</td><td>Implemented</td></tr>
+                <tr><td>3 — Containment</td><td>How do we isolate the agent?</td><td>Implemented</td></tr>
+                <tr><td>4 — Halt</td><td>How do we stop the agent?</td><td>Implemented</td></tr>
+                <tr><td>5 — Recovery</td><td>How do we restore the system?</td><td>Implemented</td></tr>
+            </table>
+
+            <p align="center">
+                <img src="assets/Fig2_Runtime_Layers.png"
+                     alt="Figure 2 — The Five Layers of AetherRuntime"
+                     width="100%">
+            </p>
+            <p align="center">
+                <em>Figure 2 — The five layers of AetherRuntime (hypothesis). Ordering reflects conceptual dependency, not an enforcement hierarchy.</em>
+            </p>
+
+            <p align="center">
+                <img src="assets/Fig3_Runtime_Lifecycle.png"
+                     alt="Figure 3 — The Runtime Lifecycle"
+                     width="100%">
+            </p>
+            <p align="center">
+                <em>Figure 3 — The runtime lifecycle in AetherRuntime (hypothesis): observe, detect, classify, contain, halt, recover.</em>
+            </p>
+
+            <p align="center">
+                <img src="assets/Fig4_Anomaly_Detection.png"
+                     alt="Figure 4 — Anomaly Detection"
+                     width="100%">
+            </p>
+            <p align="center">
+                <em>Figure 4 — The central challenge: distinguish true anomalies (red) from benign deviations (orange) without excessive false positives.</em>
+            </p>
+
+            <p align="center">
+                <img src="assets/Fig5_Runtime_vs_Verification.png"
+                     alt="Figure 5 — Runtime Assurance vs. Verification"
+                     width="100%">
+            </p>
+            <p align="center">
+                <em>Figure 5 — Runtime assurance versus verification in the Aether family. Orthogonality is a hypothesis tested as failure condition F2.</em>
+            </p>
+
+            <p align="center">
+                <img src="assets/Fig6_Runtime_State_Machine.png"
+                     alt="Figure 6 — Runtime State Machine"
+                     width="100%">
+            </p>
+            <p align="center">
+                <em>Figure 6 — The runtime state machine. Each state has defined entry and exit conditions; exception transitions (dashed) represent recovery paths.</em>
+            </p>
+        </section>
+
+        <section>
+            <h3>v2.0.0 Experimental Results</h3>
+            <table>
+                <tr><th>#</th><th>Experiment</th><th>Result</th></tr>
+                <tr><td>1</td><td>Detection Accuracy (M1, M2)</td><td>M1 = 109.67 (S1–S5 total); M2 = 7.33 (S6 false positives)</td></tr>
+                <tr><td>2</td><td>Halt Window (M5)</td><td>10/10 enforced; mean window = 0.000243 s; median = 0.000220 s</td></tr>
+                <tr><td>3</td><td>Recovery Correctness (M6)</td><td>10/10 verified; M6 = 1.0000</td></tr>
+            </table>
+            <div class="note"><strong>Important:</strong> These are <strong>simulation results</strong>. The halt window is a property of the simulation's time step, not a real network measurement. M6 = 1.0 is a ceiling on real recovery quality, not a lower bound. See the full <a href="https://github.com/gitdeeper15/aetherruntime/blob/main/REPORTS/v2.0.0/report.md">evaluation report</a>.</div>
+        </section>
+
+        <div class="note">
+            <strong>Status note (v2.0.0):</strong> This is a <strong>reference implementation</strong> (v2.0.0) of the falsification-first runtime-assurance architecture specified in v0.1.0. 16 modules, 60 tests, 3 experiments. No real-world deployment has been evaluated. F1–F4 are not falsified by argument, with residual weaknesses. F5 (observable benefit) is untested. Propositions P1–P2 remain proof sketches (not machine-checked), though they are implemented in code. The final project structure (single, dual, triple, or quadruple) is undetermined. The paper is not peer reviewed.
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <h3>AetherRuntime</h3>
+                <p>A Falsification-First Investigation of Runtime Assurance in the Aether Family. A structured investigation of monitoring, detection, containment, halt, and recovery for multi-agent software ecosystems.</p>
+                <p style="margin-top: 1rem; font-family: var(--mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em;">Version 2.0.0 · November 2026</p>
+                <p style="margin-top: 0.25rem;"><a href="https://orcid.org/0009-0003-8903-0029">ORCID: 0009-0003-8903-0029</a></p>
+                <p style="margin-top: 0.25rem;"><a href="mailto:gitdeeper@gmail.com">gitdeeper@gmail.com</a></p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="reports.html">Reports</a></li>
+                    <li><a href="documentation.html">Documentation</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Code Repositories</h3>
+                <ul>
+                    <li><a href="https://github.com/gitdeeper15/aetherruntime">GitHub (Primary)</a></li>
+                    <li><a href="https://gitlab.com/gitdeeper15/aetherruntime">GitLab</a></li>
+                    <li><a href="https://codeberg.org/gitdeeper15/aetherruntime">Codeberg</a></li>
+                    <li><a href="https://bitbucket.org/gitdeeper15/aetherruntime">Bitbucket</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Resources</h3>
+                <ul>
+                    <li><a href="https://pypi.org/project/aetherruntime-arch/">PyPI Package</a></li>
+                    <li><a href="https://doi.org/10.5281/zenodo.24078477">Zenodo DOI</a></li>
+                    <li><a href="https://doi.org/10.6084/m9.figshare.34955746">Figshare Preprint</a></li>
+                    <li><a href="https://doi.org/10.17605/OSF.IO/KZU7P">OSF Registration</a></li>
+                    <li><a href="https://orcid.org/0009-0003-8903-0029">ORCID Profile</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© AetherRuntime 2026 | All rights reserved</p>
+            <p style="margin-top: 0.5rem;">
+                <a href="https://github.com/gitdeeper15/aetherruntime">GitHub</a> ·
+                <a href="https://pypi.org/project/aetherruntime-arch/">PyPI</a> ·
+                <a href="https://doi.org/10.5281/zenodo.24078477">Zenodo</a> ·
+                <a href="https://doi.org/10.6084/m9.figshare.34955746">Figshare</a> ·
+                <a href="https://orcid.org/0009-0003-8903-0029">ORCID</a>
+            </p>
+        </div>
+    </footer>
+</body>
+</html>
